@@ -4,3 +4,7 @@ local.properties
 *.iml
 .idea/
 out/
+pc/bin/
+pc/obj/
+pc/out/
+pc/dist/

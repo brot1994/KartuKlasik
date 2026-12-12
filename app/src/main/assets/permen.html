@@ -90,6 +90,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Tahoma,"MS Sans Serif
 <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
 <div id="app">
  <div id="bar">
+  <div class="mi" id="mHome">☰&nbsp;Menu</div>
   <div class="mi" id="mGame"><span><u>G</u>ame</span></div>
   <div id="title"></div>
   <div class="sp"></div>
@@ -155,7 +156,7 @@ function candy(color,type){
 }
 
 /* ---------- suara (WebAudio, tanpa file) ---------- */
-let SET=Object.assign({sound:true,god:false},LS.get('pm_set',{}));
+let SET=Object.assign({sound:true,god:false},LS.get('pm_set',{}));{const ks=LS.get('kk_snd',null);if(ks!==null)SET.sound=!!ks}
 let AC=null;
 function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
 function tone(f,dur,type,vol,slide,delay){
@@ -625,7 +626,7 @@ function menu(btn,items){
   const r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-230)+'px';m.style.top=r.bottom+'px';
   document.body.appendChild(m);btn.classList.add('on');openMenu={el:m,btn};$('#shade').style.display='block';
 }
-function goCards(g){LS.set('kk_last','cards');save();location.href='index.html?g='+g}
+function goCards(g){LS.set('kk_last','cards');save();location.href='index.html'+(g?'?g='+g:'')}
 $('#mGame').addEventListener('click',()=>{
   menu($('#mGame'),[
     {t:'Pilih level…',f:levelDlg},
@@ -633,14 +634,18 @@ $('#mGame').addEventListener('click',()=>{
     {t:'Mode Santai (baru)',f:startSantai},
     {t:SET.god?'⚡ Mode Dewa: AKTIF (matikan)':'⚡ Mode Dewa: nonaktif (nyalakan)',f:()=>{SET.god=!SET.god;LS.set('pm_set',SET);setTitle();msgBig(SET.god?'⚡ Mode Dewa aktif':'Mode Dewa mati')}},
     '-',
-    {t:'Main Klondike',f:()=>goCards('klondike')},
     {t:'Main FreeCell',f:()=>goCards('freecell')},
+    {t:'Main Solitaire',f:()=>goCards('klondike')},
+    {t:'Main Spider Solitaire',f:()=>goCards('spider')},
+    '-',
+    {t:'◀ Menu utama',f:()=>goCards()},
     '-',
     {t:'Cara main…',f:helpDlg},
   ]);
 });
-$('#mSnd').addEventListener('click',()=>{closeMenu();SET.sound=!SET.sound;LS.set('pm_set',SET);sndBtn();if(SET.sound){ac();SND.swap()}});
+$('#mSnd').addEventListener('click',()=>{closeMenu();SET.sound=!SET.sound;LS.set('pm_set',SET);LS.set('kk_snd',SET.sound);sndBtn();if(SET.sound){ac();SND.swap()}});
 $('#mHint').addEventListener('click',()=>{closeMenu();showHint()});
+$('#mHome').addEventListener('click',()=>{closeMenu();goCards()});
 
 let dlgOpen=false;
 function dialog(title,body,buttons){
@@ -668,7 +673,7 @@ function helpDlg(){
   <p><b>⚡ Mode Dewa</b> (menu Game): di mode Level, tiap beberapa langkah muncul bantuan — permen spesial, bom, bola cokelat, atau warna yang diburu tiba-tiba jadi banyak. Kalau langkah habis, dapat +5 langkah (maksimal 2 kali).</p>
   <p><b>Mode Level:</b> capai target sebelum langkah habis. Sisa langkah jadi bonus skor. <b>Mode Santai:</b> main bebas tanpa batas langkah.</p>`,[{t:'OK'}]);
 }
-window.kkBack=function(){if(openMenu){closeMenu();return true}if(dlgOpen){closeDlg();return true}return false};
+window.kkBack=function(){if(openMenu){closeMenu();return true}if(dlgOpen){closeDlg();return true}goCards();return true};
 
 /* ---------- mulai ---------- */
 sndBtn();

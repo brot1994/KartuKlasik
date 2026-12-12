@@ -2,69 +2,58 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kartu Klasik</title>
 <style>
-:root{--felt:#008000;--grey:#c0c0c0;--dk:#808080;--dd:#404040;--navy:#000080;--cw:60px;--ch:84px}
+:root{--felt:#0b7a2a;--grey:#c0c0c0;--dk:#808080;--dd:#404040;--navy:#000080;--cw:60px;--ch:87px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--felt);font-family:Tahoma,"MS Sans Serif",Verdana,Roboto,sans-serif;color:#000}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--felt);font-family:Tahoma,"Segoe UI",Verdana,Roboto,sans-serif;color:#000}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 #bar{flex:none;background:var(--grey);border-bottom:1px solid var(--dk);box-shadow:0 1px 0 #fff inset;display:flex;align-items:stretch;height:42px;padding:0 2px;font-size:15px;position:relative;z-index:3000}
-.mi{padding:0 12px;display:flex;align-items:center;white-space:nowrap}
+.mi{padding:0 12px;display:flex;align-items:center;white-space:nowrap;cursor:default}
 .mi.on{background:var(--navy);color:#fff}
-.mi.dis{color:var(--dk);text-shadow:1px 1px 0 #fff}
 .mi u{text-decoration:underline}
 .sp{flex:1}
 #title{display:flex;align-items:center;font-size:13px;color:#333;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#table{flex:1;position:relative;overflow:hidden;touch-action:none;background:var(--felt)}
+#table{flex:1;position:relative;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 30%,#14a03c,var(--felt) 70%,#06561c)}
 #status{flex:none;height:28px;background:var(--grey);border-top:1px solid #fff;display:flex;gap:3px;padding:3px;font-size:13px;z-index:3000}
 .sf{border:1px solid;border-color:var(--dk) #fff #fff var(--dk);padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
 .sf.grow{flex:1}
 
-/* ===== Kartu ===== */
-.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);font-size:var(--cw);border-radius:.07em;background:#fff;border:1px solid #000;transition:transform .2s ease;overflow:hidden;contain:layout paint}
+/* ===== Kartu (gambar kartu Om Bram) ===== */
+.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.08);transition:transform .2s ease;contain:layout paint}
 .notr .card{transition:none!important}
 .card.drag{transition:none}
-.card svg{display:block;width:100%;height:100%}
-.red{color:#d00000;fill:#d00000}.blk{color:#000;fill:#000}
-.rk{position:absolute;left:.05em;top:.03em;font:bold .34em/1 Arial,Helvetica,sans-serif;letter-spacing:-.06em}
-.st{position:absolute;right:.06em;top:.05em;width:.27em;height:.27em}
-.pip{position:absolute;width:.2em;height:.2em;margin:-.1em 0 0 -.1em}
-.pip.flip{transform:rotate(180deg)}
-.ace{position:absolute;left:50%;top:.9em;width:.56em;height:.56em;margin:-.28em 0 0 -.28em}
-.fc{position:absolute;left:.15em;right:.15em;top:.42em;bottom:.09em;border:.025em solid currentColor;background:#fbf1d2;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:.03em}
-.fc b{font:bold .46em/1 Georgia,"Times New Roman",serif}
-.fc i{display:block;width:.24em;height:.24em;margin-top:.04em}
-.fc .cr{font:.16em/1 Georgia,serif;letter-spacing:.05em;margin-bottom:.06em;opacity:.8}
-.bk{display:none;position:absolute;inset:0}
+.card img{display:block;width:100%;height:100%;pointer-events:none}
+.bk{display:none;position:absolute;inset:0;border-radius:calc(var(--cw)*.08);overflow:hidden}
 .card.down .bk{display:block}
-.card.hl{filter:invert(1)}
+.card.down img{visibility:hidden}
+.card.hl img,.card.hl .bk{filter:invert(1)}
 .card.shk{animation:shk .28s}
 @keyframes shk{20%{margin-left:-5px}60%{margin-left:5px}100%{margin-left:0}}
-
-/* punggung kartu */
-.b0 .bk{background:#1440a8;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #1440a8}
-.b1 .bk{background:#b00010;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #b00010}
-.b2 .bk{background:radial-gradient(circle at 50% 50%,#ffd84a 0 18%,transparent 19%),radial-gradient(circle,#1f7a2e 0 2px,transparent 2.5px) 0 0/7px 7px,#0e5a1c;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #0e5a1c}
-.b3 .bk{background:conic-gradient(from 45deg,#5a2d91 25%,#7d4bc0 0 50%,#5a2d91 0 75%,#7d4bc0 0) 0 0/10px 10px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #5a2d91}
+.b0 .bk{background:url(cards/back.webp) center/100% 100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.b1 .bk{background:#1440a8;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.38) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #1440a8,inset 0 0 0 5px #000}
+.b2 .bk{background:radial-gradient(circle at 50% 50%,#ffd84a 0 18%,transparent 19%),radial-gradient(circle,#1f7a2e 0 2px,transparent 2.5px) 0 0/7px 7px,#0e5a1c;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #0e5a1c,inset 0 0 0 5px #000}
+.b3 .bk{background:conic-gradient(from 45deg,#5a2d91 25%,#7d4bc0 0 50%,#5a2d91 0 75%,#7d4bc0 0) 0 0/10px 10px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #5a2d91,inset 0 0 0 5px #000}
 
 /* slot kosong */
-.slot{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.07);border:1px solid #004d00;box-shadow:inset 1px 1px 0 #004d00,1px 1px 0 #2fae2f;z-index:1;display:flex;align-items:center;justify-content:center}
+.slot{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border-radius:calc(var(--cw)*.08);border:1px solid #004d00;box-shadow:inset 1px 1px 0 #004d00,1px 1px 0 #2fae2f;z-index:1;display:flex;align-items:center;justify-content:center}
 .slot.cell{background:rgba(0,0,0,.12)}
 .slot .ring{width:45%;height:45%;border-radius:50%;border:calc(var(--cw)*.06) solid #33cc33}
 .slot .xx{font:bold calc(var(--cw)*.5) Arial;color:#cc2020}
 .slot .fa{font:bold calc(var(--cw)*.42) Georgia,serif;color:rgba(0,0,0,.25)}
+.slot.sm .fa{font-size:calc(var(--cw)*.3)}
 .slot.hl{background:#fff}
 
-/* ===== Menu & dialog ala Windows 98 ===== */
-.dd{position:absolute;background:var(--grey);border:2px solid;border-color:#fff var(--dd) var(--dd) #fff;box-shadow:1px 1px 0 #000;padding:2px;z-index:4000;min-width:210px;font-size:15px}
+/* ===== Menu & dialog ala Windows klasik ===== */
+.dd{position:absolute;background:var(--grey);border:2px solid;border-color:#fff var(--dd) var(--dd) #fff;box-shadow:1px 1px 0 #000;padding:2px;z-index:4000;min-width:220px;font-size:15px}
 .di{padding:11px 26px 11px 22px;white-space:nowrap}
-.di:active,.di.on{background:var(--navy);color:#fff}
+.di:active,.di.on,.di:hover{background:var(--navy);color:#fff}
 .di.dis{color:var(--dk)}
 .sep{border-top:1px solid var(--dk);border-bottom:1px solid #fff;margin:3px 2px}
 #shade{position:fixed;inset:0;z-index:3500;display:none}
 #dlgwrap{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.18)}
-.win{background:var(--grey);border:2px solid;border-color:#fff var(--dd) var(--dd) #fff;box-shadow:1px 1px 0 #000;width:min(360px,94vw);max-height:92vh;display:flex;flex-direction:column;font-size:14px}
+.win{background:var(--grey);border:2px solid;border-color:#fff var(--dd) var(--dd) #fff;box-shadow:1px 1px 0 #000;width:min(380px,94vw);max-height:92vh;display:flex;flex-direction:column;font-size:14px}
 .tt{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:5px 6px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
 .tt .x{width:22px;height:20px;background:var(--grey);color:#000;border:2px solid;border-color:#fff var(--dd) var(--dd) #fff;font:bold 13px/14px Arial;text-align:center}
 .wb{padding:14px 14px 6px;overflow:auto}
@@ -77,27 +66,49 @@ legend{padding:0 4px}
 label{display:flex;align-items:center;gap:8px;padding:5px 0}
 input[type=radio],input[type=checkbox]{width:18px;height:18px;margin:0}
 input[type=number]{font:inherit;padding:6px;width:100%;border:2px solid;border-color:var(--dk) #fff #fff var(--dk);background:#fff}
-.backs{display:flex;gap:10px}
-.bs{width:44px;height:62px;position:relative;border:1px solid #000;border-radius:3px;overflow:hidden}
+.backs,.decks{display:flex;gap:10px;flex-wrap:wrap}
+.bs{width:44px;height:62px;position:relative;border-radius:4px;overflow:hidden}
 .bs .bk{display:block}
-.bs.sel{outline:3px solid var(--navy);outline-offset:2px}
+.ds{width:52px;height:75px;border-radius:4px;overflow:hidden;background:#fff}
+.ds img{width:100%;height:100%;display:block}
+.bs.sel,.ds.sel{outline:3px solid var(--navy);outline-offset:2px}
 table.stt{border-collapse:collapse;width:100%;font-size:13px}
 .stt td,.stt th{padding:5px 4px;text-align:right;border-bottom:1px solid var(--dk)}
 .stt td:first-child,.stt th:first-child{text-align:left}
 #fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:4500;display:none}
+
+/* ===== Menu utama ===== */
+#home{position:fixed;inset:0;z-index:6000;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#18a845,#0b7a2a 55%,#043d14);color:#fff;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 14px 18px}
+#home[hidden]{display:none}
+#home h1{margin:6px 0 2px;font:bold clamp(30px,7vw,46px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:.02em;text-shadow:0 3px 0 #053b14,0 6px 14px rgba(0,0,0,.4)}
+#home .sub{margin:0 0 16px;font-size:14px;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(680px,100%)}
+@media (min-width:760px) and (orientation:landscape){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));width:min(1080px,100%)}}
+.tile{position:relative;border:0;border-radius:16px;padding:0;aspect-ratio:4/3.4;min-height:150px;cursor:pointer;color:#fff;text-align:left;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.18);font:inherit;background:linear-gradient(160deg,#1c8f3d,#0c5a22)}
+.tile:active{transform:scale(.98)}
+.tile .fan{position:absolute;left:50%;top:10%;height:50%;width:100%;pointer-events:none}
+.tile .fan img{position:absolute;top:0;height:100%;border-radius:6px;box-shadow:0 3px 6px rgba(0,0,0,.35);transform-origin:50% 120%}
+.tile .nm{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.tile b{display:block;font:bold 19px/1.1 Georgia,serif;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.tile small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.tile .res{position:absolute;right:10px;top:8px;font-size:11px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:10px}
+.t-pm{background:linear-gradient(160deg,#ff6fb5,#b02a8a)}
+.candy{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;box-shadow:inset -4px -6px 0 rgba(0,0,0,.18),inset 4px 5px 0 rgba(255,255,255,.45),0 3px 6px rgba(0,0,0,.3)}
+.hrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:16px;width:min(680px,100%)}
+.hb{font:600 15px Tahoma,sans-serif;color:#fff;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.35);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+.hb:active{background:rgba(0,0,0,.45)}
+.hb.exit{display:none}
+.app .hb.exit{display:inline-block}
+.hdeck{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:12px;padding:6px 10px;font-size:14px}
+.hdeck button{width:40px;height:58px;padding:0;border:0;border-radius:5px;overflow:hidden;background:#fff;cursor:pointer}
+.hdeck button img{width:100%;height:100%;display:block}
+.hdeck button[aria-pressed=true]{outline:3px solid #ffd84a;outline-offset:2px}
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute">
- <defs>
-  <path id="s0" d="M30 27a20 20 0 1 0 40 0a20 20 0 1 0-40 0M7 58a20 20 0 1 0 40 0a20 20 0 1 0-40 0M53 58a20 20 0 1 0 40 0a20 20 0 1 0-40 0M40 38v24h20v-24zM47 55C46 75 42 88 33 96h34C58 88 54 75 53 55z"/>
-  <path id="s1" d="M50 3L86 50L50 97L14 50z"/>
-  <path id="s2" d="M50 92C20 66 4 50 4 30C4 15 16 5 29 5C39 5 46 11 50 20C54 11 61 5 71 5C84 5 96 15 96 30C96 50 80 66 50 92z"/>
-  <path id="s3" d="M50 4C35 25 7 40 7 60C7 74 18 82 30 82C38 82 44 78 47 73C46 83 42 90 33 96h34C58 90 54 83 53 73C56 78 62 82 70 82C82 82 93 74 93 60C93 40 65 25 50 4z"/>
- </defs>
-</svg>
+<body class="b0">
 <div id="app">
  <div id="bar">
+  <div class="mi" id="mHome">☰&nbsp;Menu</div>
   <div class="mi" id="mGame"><span><u>G</u>ame</span></div>
   <div class="mi" id="mOpt"><span><u>O</u>psi</span></div>
   <div id="title"></div>
@@ -112,42 +123,78 @@ table.stt{border-collapse:collapse;width:100%;font-size:13px}
 <div id="dlgwrap"></div>
 <canvas id="fx"></canvas>
 
+<div id="home">
+ <h1>Kartu Klasik</h1>
+ <p class="sub">Pilih permainan</p>
+ <div class="tiles">
+  <button class="tile" data-g="freecell"><div class="fan" data-f="freecell"></div><span class="res"></span><div class="nm"><b>FreeCell</b><small>Semua kartu terbuka, 4 sel bebas</small></div></button>
+  <button class="tile" data-g="klondike"><div class="fan" data-f="klondike"></div><span class="res"></span><div class="nm"><b>Solitaire</b><small>Klondike · ambil 1 atau 3</small></div></button>
+  <button class="tile" data-g="spider"><div class="fan" data-f="spider"></div><span class="res"></span><div class="nm"><b>Spider Solitaire</b><small>1, 2, atau 4 jenis kartu</small></div></button>
+  <button class="tile t-pm" data-g="permen"><div class="fan"><i class="candy" style="left:-40%;top:8%;background:#ff3b5c"></i><i class="candy" style="left:-12%;top:30%;background:#ffd21a"></i><i class="candy" style="left:16%;top:6%;background:#3bc4ff"></i><i class="candy" style="left:-26%;top:52%;background:#46d16b;border-radius:30%"></i><i class="candy" style="left:4%;top:50%;background:#a25bff;border-radius:30%"></i></div><div class="nm"><b>Permen Manis</b><small>Cocokkan 3 permen, ala Bejeweled</small></div></button>
+ </div>
+ <div class="hrow">
+  <button class="hb" id="hSnd">Suara: Nyala</button>
+  <div class="hdeck"><span>Gaya kartu</span><button data-d="c" aria-label="Kartu klasik"><img src="cards/c_Kh.webp" alt=""></button><button data-d="d" aria-label="Kartu lukisan 1"><img src="cards/d_Kh.webp" alt=""></button><button data-d="e" aria-label="Kartu lukisan 2"><img src="cards/e_Kh.webp" alt=""></button></div>
+  <button class="hb" id="hStat">Statistik</button>
+  <button class="hb exit" id="hExit">◀ Keluar</button>
+ </div>
+</div>
+
 <script>
 (function(){
 'use strict';
 const WANT=new URLSearchParams(location.search).get('g');
-try{if(!WANT&&JSON.parse(localStorage.getItem('kk_last'))==='permen'){location.replace('permen.html');return}}catch(e){}
-try{localStorage.setItem('kk_last','"cards"')}catch(e){}
 /* ---------- util ---------- */
 const $=s=>document.querySelector(s);
 const RN=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-const SN=['Keriting','Wajik','Hati','Sekop'];
-const SUITD=[0,1,2,3].map(i=>document.getElementById('s'+i).getAttribute('d'));
-const cr=id=>id%13+1, cs=id=>(id/13)|0, red=s=>s===1||s===2;
-const colorOf=id=>red(cs(id))?1:0;
+const SL='cdhs';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
           set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+if(window.AndroidApp||window.__isPC)document.documentElement.classList.add('app');
 
-let S=Object.assign({game:'klondike',draw:1,scoring:'standard',timed:true,auto:true,back:0},LS.get('kk_set',{}));
+let S=Object.assign({game:'klondike',draw:1,scoring:'standard',timed:true,auto:true,back:0,deck:'c',spSuits:1},LS.get('kk_set',{}));
+if(!['c','d','e'].includes(S.deck))S.deck='c';
+let SND_ON=LS.get('kk_snd',null);if(SND_ON===null){const pm=LS.get('pm_set',{});SND_ON=pm.sound!==false}
 let ST=LS.get('kk_stats',{});
-['klondike','freecell'].forEach(k=>{ST[k]=Object.assign({played:0,won:0,cur:0,best:0,bestTime:0},ST[k]||{})});
+['klondike','freecell','spider'].forEach(k=>{ST[k]=Object.assign({played:0,won:0,cur:0,best:0,bestTime:0},ST[k]||{})});
 let G=null, undo=[], busy=false, D=null, L=null, justMoved=[], winAnim=null;
 const table=$('#table');
-const els=[];
+let els=[], builtSig='';
+const F=id=>G.face?G.face[id]:id;
+const cr=id=>F(id)%13+1, cs=id=>(F(id)/13)|0, red=s=>s===1||s===2;
+const colorOf=id=>red(cs(id))?1:0;
+const NAME={freecell:'FreeCell',klondike:'Solitaire',spider:'Spider Solitaire'};
 
 function keysOf(t){
-  return t==='klondike'
-   ?['stock','waste','f0','f1','f2','f3','t0','t1','t2','t3','t4','t5','t6']
-   :['c0','c1','c2','c3','f0','f1','f2','f3','t0','t1','t2','t3','t4','t5','t6','t7'];
+  if(t==='klondike')return['stock','waste','f0','f1','f2','f3','t0','t1','t2','t3','t4','t5','t6'];
+  if(t==='spider')return['stock','f0','f1','f2','f3','f4','f5','f6','f7','t0','t1','t2','t3','t4','t5','t6','t7','t8','t9'];
+  return['c0','c1','c2','c3','f0','f1','f2','f3','t0','t1','t2','t3','t4','t5','t6','t7'];
 }
 const keys=()=>keysOf(G.type);
 const tabs=()=>keys().filter(k=>k[0]==='t');
-const founds=['f0','f1','f2','f3'];
+const FS=()=>keys().filter(k=>k[0]==='f');
 const cells=['c0','c1','c2','c3'];
 const P=k=>G.piles[k];
 const top=k=>{const a=P(k);return a.length?a[a.length-1]:-1};
+const N=()=>G.face?G.face.length:52;
+
+/* ---------- suara (WebAudio, tanpa file) ---------- */
+let AC=null;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,dur,type,vol,slide,delay){
+  if(!SND_ON)return;const a=ac();if(!a)return;
+  const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);
+  g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.03);
+}
+function noiseTick(vol,dur){if(!SND_ON)return;const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=b;f.type='bandpass';f.frequency.value=2600;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
+const SFX={place(){noiseTick(.5,.05)},flip(){noiseTick(.35,.04);tone(900,.04,'triangle',.04)},deal(){for(let i=0;i<6;i++)setTimeout(()=>noiseTick(.35,.04),i*45)},
+  bad(){tone(180,.12,'square',.05,.7)},done(){[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.12,1,i*.07))},
+  win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.14,1,i*.12))}};
 
 /* ---------- deal ---------- */
 function msDeal(n){ // urutan deal FreeCell Microsoft (game #1..1.000.000)
@@ -158,16 +205,28 @@ function msDeal(n){ // urutan deal FreeCell Microsoft (game #1..1.000.000)
   for(let i=0;i<52;i++){const left=52-i,j=rnd()%left;out.push(deck[j]);deck[j]=deck[left-1];}
   return out.map(c=>{const r=(c>>2)+1,s=c&3;return s*13+r-1});
 }
+function gameKey(t){return 'kk_game_'+t}
 function newGame(type,num){
   type=type||S.game;
-  if(G&&G.counted&&!G.won){ST[G.type].cur=0;LS.set('kk_stats',ST)}
+  if(G&&G.type===type&&G.counted&&!G.won){ST[G.type].cur=0;LS.set('kk_stats',ST)}
   S.game=type;saveSet();stopWin();
   const g={type,piles:{},up:{},score:0,time:0,moves:0,passes:0,won:false,counted:false,started:false,
-           draw:S.draw,sc:S.scoring,timed:S.timed};
+           draw:S.draw,sc:S.scoring,timed:S.timed,face:null};
   keysOf(type).forEach(k=>g.piles[k]=[]);
   if(type==='freecell'){
     num=num||1+Math.floor(Math.random()*32000);g.num=num;
     msDeal(num).forEach((id,i)=>{g.piles['t'+(i%8)].push(id);g.up[id]=true});
+  }else if(type==='spider'){
+    const suits={1:[3],2:[3,2],4:[0,1,2,3]}[S.spSuits]||[3];g.suits=suits.length;
+    const face=[];for(let d=0;d<8;d++){const s=suits[d%suits.length];for(let r=0;r<13;r++)face.push(s*13+r)}
+    g.face=face;
+    const seed=num||(1+Math.floor(Math.random()*2147483646));g.num=seed;
+    const r=mulberry(seed),d=[];for(let i=0;i<104;i++)d.push(i);
+    for(let i=103;i>0;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+    let p=0;for(let i=0;i<54;i++){const id=d[p++];g.piles['t'+(i%10)].push(id);g.up[id]=false}
+    for(let c=0;c<10;c++){const a=g.piles['t'+c];g.up[a[a.length-1]]=true}
+    while(p<104){const id=d[p++];g.piles.stock.push(id);g.up[id]=false}
+    g.score=500;
   }else{
     const seed=num||(1+Math.floor(Math.random()*2147483646));g.num=seed;
     const r=mulberry(seed),d=[];for(let i=0;i<52;i++)d.push(i);
@@ -179,8 +238,7 @@ function newGame(type,num){
   }
   g.deal=clone({piles:g.piles,up:g.up,score:g.score});
   G=g;undo=[];justMoved=[];
-  els.forEach(e=>e.style.visibility='');
-  buildSlots();layout();render(true);save();status();setTitle();
+  makeCards();buildSlots();layout();render(true);save();status();setTitle();SFX.deal();
 }
 function restartDeal(){
   if(!G)return;
@@ -191,33 +249,17 @@ function restartDeal(){
 }
 
 /* ---------- kartu DOM ---------- */
-const PIPS={2:[[.5,0],[.5,1]],3:[[.5,0],[.5,.5],[.5,1]],4:[[0,0],[1,0],[0,1],[1,1]],
- 5:[[0,0],[1,0],[.5,.5],[0,1],[1,1]],6:[[0,0],[1,0],[0,.5],[1,.5],[0,1],[1,1]],
- 7:[[0,0],[1,0],[.5,.25],[0,.5],[1,.5],[0,1],[1,1]],8:[[0,0],[1,0],[.5,.25],[0,.5],[1,.5],[.5,.75],[0,1],[1,1]],
- 9:[[0,0],[1,0],[0,.333],[1,.333],[.5,.5],[0,.667],[1,.667],[0,1],[1,1]],
- 10:[[0,0],[1,0],[.5,.167],[0,.333],[1,.333],[0,.667],[1,.667],[.5,.833],[0,1],[1,1]]};
-const sv=s=>`<svg viewBox="0 0 100 100"><use href="#s${s}"/></svg>`;
-function faceHTML(id){
-  const r=cr(id),s=cs(id);
-  let h=`<div class="rk">${RN[r]}</div><div class="st">${sv(s)}</div>`;
-  if(r===1)h+=`<div class="ace">${sv(s)}</div>`;
-  else if(r<=10){
-    PIPS[r].forEach(([x,y])=>{
-      const L=.24+.52*x, T=.5+.78*y;
-      h+=`<div class="pip${y>.55?' flip':''}" style="left:${L}em;top:${T}em">${sv(s)}</div>`});
-  }else{
-    const nm={11:'JACK',12:'QUEEN',13:'KING'}[r];
-    h+=`<div class="fc"><span class="cr">${r===13?'♔':r===12?'♕':'♘'}</span><b>${RN[r]}</b><i>${sv(s)}</i></div>`;
-  }
-  return h+'<div class="bk"></div>';
-}
+const src=(face,deck)=>`cards/${deck||S.deck}_${RN[face%13+1]}${SL[(face/13)|0]}.webp`;
 function makeCards(){
-  for(let id=0;id<52;id++){
-    const e=document.createElement('div');
-    e.className='card '+(red(cs(id))?'red':'blk');
-    e.dataset.id=id;e.innerHTML=faceHTML(id);
+  const sig=S.deck+'|'+(G.face?G.face.join(','):'52');
+  if(sig===builtSig&&els.length===N()){els.forEach(e=>e.style.visibility='');return}
+  els.forEach(e=>e.remove());els=[];
+  for(let id=0;id<N();id++){
+    const e=document.createElement('div');e.className='card';e.dataset.id=id;
+    e.innerHTML=`<img src="${src(F(id))}" alt="" draggable="false"><div class="bk"></div>`;
     table.appendChild(e);els[id]=e;
   }
+  builtSig=sig;
 }
 const slotEls={};
 function buildSlots(){
@@ -226,8 +268,8 @@ function buildSlots(){
   keys().forEach(k=>{
     if(k==='waste')return;
     const e=document.createElement('div');
-    e.className='slot'+(k[0]==='c'?' cell':'');e.dataset.key=k;
-    if(k[0]==='f')e.innerHTML='<span class="fa">A</span>';
+    e.className='slot'+(k[0]==='c'?' cell':'')+(G.type==='spider'&&k[0]==='f'?' sm':'');e.dataset.key=k;
+    if(k[0]==='f')e.innerHTML=G.type==='spider'?'<span class="fa">K–A</span>':'<span class="fa">A</span>';
     table.appendChild(e);slotEls[k]=e;
   });
 }
@@ -236,25 +278,29 @@ function applyBack(){document.body.classList.remove('b0','b1','b2','b3');documen
 /* ---------- layout responsif ---------- */
 function layout(){
   const W=table.clientWidth,H=table.clientHeight;
-  const n=G.type==='klondike'?7:8, gr=.11;
+  const sp=G.type==='spider',n=G.type==='klondike'?7:sp?10:8, gr=sp?.08:.11;
   let w=(W-4)/(n+(n+1)*gr);
-  w=Math.min(w,(H-6)/(3.5*1.4),150);
-  w=Math.max(28,Math.floor(w));
-  const h=Math.round(w*1.4), gap=Math.max(4,Math.round(w*gr));
+  w=Math.min(w,(H-6)/((sp?4.2:3.5)*1.45),150);
+  w=Math.max(26,Math.floor(w));
+  const h=Math.round(w*1.45), gap=Math.max(3,Math.round(w*gr));
   const tw=n*w+(n-1)*gap, x0=Math.round((W-tw)/2);
   const col=i=>x0+i*(w+gap);
   const y0=gap, y1=y0+h+Math.round(gap*1.3);
   const p={};
   if(G.type==='klondike'){
     p.stock={x:col(0),y:y0};p.waste={x:col(1),y:y0};
-    founds.forEach((f,i)=>p[f]={x:col(3+i),y:y0});
+    FS().forEach((f,i)=>p[f]={x:col(3+i),y:y0});
     for(let i=0;i<7;i++)p['t'+i]={x:col(i),y:y1};
+  }else if(sp){
+    FS().forEach((f,i)=>p[f]={x:col(i),y:y0});
+    p.stock={x:col(9),y:y0};
+    for(let i=0;i<10;i++)p['t'+i]={x:col(i),y:y1};
   }else{
     cells.forEach((c,i)=>p[c]={x:col(i),y:y0});
-    founds.forEach((f,i)=>p[f]={x:col(4+i),y:y0});
+    FS().forEach((f,i)=>p[f]={x:col(4+i),y:y0});
     for(let i=0;i<8;i++)p['t'+i]={x:col(i),y:y1};
   }
-  L={w,h,gap,p,W,H,bottom:H-Math.max(4,gap*.6),up:Math.round(h*.27),down:Math.round(h*.13),fan:Math.round(w*.3)};
+  L={w,h,gap,p,W,H,bottom:H-Math.max(4,gap*.6),up:Math.round(h*(sp?.24:.27)),down:Math.round(h*(sp?.1:.13)),fan:Math.round(w*.3)};
   document.documentElement.style.setProperty('--cw',w+'px');
   document.documentElement.style.setProperty('--ch',h+'px');
   for(const k in slotEls){const q=p[k];slotEls[k].style.transform=`translate(${q.x}px,${q.y}px)`}
@@ -271,6 +317,8 @@ function positions(){
     }else if(k==='waste'){
       const st=G.draw===3?Math.max(0,a.length-3):a.length-1;
       a.forEach((id,i)=>pos[id]={x:q.x+(i>st?(i-st)*L.fan:0),y:q.y,z:20+i});
+    }else if(k==='stock'&&G.type==='spider'){
+      a.forEach((id,i)=>{const grp=Math.floor(i/10);pos[id]={x:q.x-grp*Math.round(L.w*.12),y:q.y,z:20+i}});
     }else a.forEach((id,i)=>pos[id]={x:q.x,y:q.y,z:20+i});
   });
   return pos;
@@ -280,8 +328,8 @@ function render(noAnim){
   if(noAnim)table.classList.add('notr');
   POS=positions();
   const jm=new Set(justMoved);
-  for(let id=0;id<52;id++){
-    const e=els[id],q=POS[id];
+  for(let id=0;id<N();id++){
+    const e=els[id],q=POS[id];if(!q)continue;
     e.classList.toggle('down',!G.up[id]);
     e.classList.remove('drag');
     e.style.transform=`translate(${q.x}px,${q.y}px)`;
@@ -303,13 +351,16 @@ function locate(id){for(const k of keys()){const i=P(k).indexOf(id);if(i>=0)retu
 function runOK(a,idx){
   for(let i=idx;i<a.length;i++){
     if(!G.up[a[i]])return false;
-    if(i>idx){const p=a[i-1],c=a[i];if(colorOf(p)===colorOf(c)||cr(p)!==cr(c)+1)return false}
+    if(i>idx){const p=a[i-1],c=a[i];
+      if(G.type==='spider'){if(cs(p)!==cs(c)||cr(p)!==cr(c)+1)return false}
+      else if(colorOf(p)===colorOf(c)||cr(p)!==cr(c)+1)return false}
   }
   return true;
 }
 function movable(k,idx){
   const a=P(k);if(idx<0||idx>=a.length)return false;
   if(k==='stock')return false;
+  if(G.type==='spider'&&k[0]==='f')return false;
   if(k[0]==='t')return runOK(a,idx);
   return idx===a.length-1;
 }
@@ -319,6 +370,10 @@ function maxMove(toEmpty){return (freeCount()+1)*Math.pow(2,Math.max(0,emptyTabs
 function legal(from,idx,to,why){
   if(from===to)return false;
   const ids=P(from).slice(idx),head=ids[0],d=P(to),t=d.length?d[d.length-1]:-1;
+  if(G.type==='spider'){
+    if(to[0]!=='t')return false;
+    return t<0||cr(t)===cr(head)+1;
+  }
   if(to[0]==='f'){
     if(ids.length!==1)return false;
     if(t<0)return cr(head)===1;
@@ -341,6 +396,7 @@ function canRecycle(){return G.sc!=='vegas'||G.passes<(G.draw===1?0:2)}
 
 /* ---------- skor & waktu ---------- */
 function scoreMove(from,to){
+  if(G.type==='spider'){G.score=Math.max(0,G.score-1);return}
   if(G.type!=='klondike')return;
   if(G.sc==='standard'){
     if(from==='waste'&&to[0]==='t')G.score+=5;
@@ -352,7 +408,7 @@ function scoreMove(from,to){
   }
 }
 function shownScore(){
-  if(G.sc==='standard'){let s=G.score-(G.timed&&!G.won?2*Math.floor(G.time/10):0);return Math.max(0,s)}
+  if(G.type==='klondike'&&G.sc==='standard'){let s=G.score-(G.timed&&!G.won?2*Math.floor(G.time/10):0);return Math.max(0,s)}
   return G.score;
 }
 function begin(){
@@ -364,20 +420,22 @@ function status(){
   if(!G)return;
   if(G.type==='klondike'){
     $('#sA').textContent=G.sc==='none'?'Langkah: '+G.moves:(G.sc==='vegas'?'Skor: $'+shownScore():'Skor: '+shownScore());
+  }else if(G.type==='spider'){
+    $('#sA').textContent='Skor: '+G.score+' · Langkah: '+G.moves;
   }else{
-    let left=52;founds.forEach(f=>left-=P(f).length);
+    let left=52;FS().forEach(f=>left-=P(f).length);
     $('#sA').textContent='Kartu tersisa: '+left;
   }
   $('#sB').textContent='Waktu: '+fmtT(G.time);
 }
-function setTitle(){$('#title').textContent=G.type==='klondike'?'Klondike'+(G.draw===3?' · Ambil 3':' · Ambil 1'):'FreeCell #'+G.num}
+function setTitle(){$('#title').textContent=G.type==='klondike'?'Solitaire'+(G.draw===3?' · Ambil 3':' · Ambil 1'):G.type==='spider'?'Spider · '+G.suits+' jenis':'FreeCell #'+G.num}
 let msgT;function msg(t){$('#sMsg').textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>{$('#sMsg').textContent=''},3000)}
 setInterval(()=>{
-  if(G&&G.started&&!G.won&&!document.hidden){G.time++;status();if(G.time%10===0)save()}
+  if(G&&G.started&&!G.won&&!document.hidden&&$('#home').hidden){G.time++;status();if(G.time%10===0)save()}
 },1000);
 
 /* ---------- simpan ---------- */
-function save(){if(G)LS.set('kk_game',{G,undo:undo.slice(-150)})}
+function save(){if(G)LS.set(gameKey(G.type),{G,undo:undo.slice(-150)})}
 function saveSet(){LS.set('kk_set',S)}
 window.kkSave=save;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
@@ -387,18 +445,20 @@ function snap(){return clone({piles:G.piles,up:G.up,score:G.score,moves:G.moves,
 function pushUndo(){undo.push(snap());if(undo.length>500)undo.shift()}
 function doUndo(){
   if(busy||!undo.length||G.won){if(!undo.length)msg('Tidak ada yang bisa di-undo');return}
-  const u=undo.pop();Object.assign(G,u);render();save();status();
+  const u=undo.pop();Object.assign(G,u);render();save();status();SFX.place();
 }
 function flipTop(k){
   if(k[0]!=='t')return;const t=top(k);
-  if(t>=0&&!G.up[t]){G.up[t]=true;if(G.sc==='standard')G.score+=5}
+  if(t>=0&&!G.up[t]){G.up[t]=true;SFX.flip();if(G.type==='klondike'&&G.sc==='standard')G.score+=5}
 }
 function doMove(from,idx,to){
   pushUndo();
   const moved=P(from).splice(idx);P(to).push(...moved);
   scoreMove(from,to);G.moves++;begin();
-  if(G.type==='klondike')flipTop(from);
-  justMoved=moved;render();after();
+  if(G.type!=='freecell')flipTop(from);
+  justMoved=moved;render();SFX.place();
+  if(G.type==='spider'){spiderComplete(()=>after());return}
+  after();
 }
 function after(){
   save();status();
@@ -406,13 +466,40 @@ function after(){
   if(G.type==='freecell'&&S.auto)autoPlay();
   else if(G.type==='klondike')autoFinishCheck();
 }
+/* Spider: susunan lengkap K→A satu jenis otomatis naik */
+function completeRun(k){
+  const a=P(k);if(a.length<13)return -1;
+  const s=a.length-13;if(cr(a[s])!==13)return -1;
+  return runOK(a,s)?s:-1;
+}
+function spiderComplete(done){
+  for(const k of tabs()){
+    const s=completeRun(k);
+    if(s>=0){
+      const f=FS().find(x=>!P(x).length);if(!f)break;
+      busy=true;const run=P(k).splice(s);P(f).push(...run.reverse());
+      G.score+=100;flipTop(k);justMoved=run;render();SFX.done();msg('Satu susunan lengkap!');
+      setTimeout(()=>{busy=false;spiderComplete(done)},260);return;
+    }
+  }
+  done&&done();
+}
 function stockClick(){
-  if(G.type!=='klondike'||busy||G.won)return;
+  if(busy||G.won)return;
+  if(G.type==='spider'){
+    const st=P('stock');if(!st.length)return;
+    if(tabs().some(t=>!P(t).length)){msg('Tidak bisa membagi kartu selama masih ada kolom kosong');SFX.bad();return}
+    pushUndo();const mv=[];
+    tabs().forEach(t=>{const id=st.pop();G.up[id]=true;P(t).push(id);mv.push(id)});
+    G.moves++;G.score=Math.max(0,G.score-1);begin();justMoved=mv;render();SFX.deal();
+    spiderComplete(()=>after());return;
+  }
+  if(G.type!=='klondike')return;
   const st=P('stock'),w=P('waste');
   if(st.length){
     pushUndo();const n=Math.min(G.draw,st.length),mv=[];
     for(let i=0;i<n;i++){const id=st.pop();G.up[id]=true;w.push(id);mv.push(id)}
-    G.moves++;begin();justMoved=mv;
+    G.moves++;begin();justMoved=mv;SFX.flip();
   }else if(w.length){
     if(!canRecycle()){msg('Batas putaran Vegas habis');return}
     pushUndo();
@@ -420,11 +507,11 @@ function stockClick(){
     G.passes++;
     if(G.sc==='standard'&&G.draw===1)G.score=Math.max(0,G.score-100);
     if(G.sc==='standard'&&G.draw===3&&G.passes>3)G.score=Math.max(0,G.score-20);
-    G.moves++;
+    G.moves++;SFX.deal();
   }else return;
   render();save();status();autoFinishCheck();
 }
-function shake(id){const e=els[id];if(!e)return;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk')}
+function shake(id){const e=els[id];if(!e)return;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');SFX.bad()}
 function tapMove(loc){
   const {key,idx}=loc,a=P(key),id=a[idx];
   if(key[0]==='t'&&!G.up[id]){
@@ -433,9 +520,15 @@ function tapMove(loc){
   }
   if(!movable(key,idx)){shake(id);return}
   const single=idx===a.length-1;
-  if(single&&key[0]!=='f'){for(const f of founds)if(legal(key,idx,f))return doMove(key,idx,f)}
   const ts=tabs(),start=key[0]==='t'?ts.indexOf(key)+1:0;
   const order=ts.slice(start).concat(ts.slice(0,start));
+  if(G.type==='spider'){
+    for(const t of order){const x=top(t);if(x>=0&&cs(x)===cs(id)&&legal(key,idx,t))return doMove(key,idx,t)}
+    for(const t of order)if(P(t).length&&legal(key,idx,t))return doMove(key,idx,t);
+    if(idx>0)for(const t of order)if(!P(t).length)return doMove(key,idx,t);
+    shake(id);return;
+  }
+  if(single&&key[0]!=='f'){for(const f of FS())if(legal(key,idx,f))return doMove(key,idx,f)}
   for(const t of order)if(P(t).length&&legal(key,idx,t))return doMove(key,idx,t);
   if(G.type==='freecell'&&single&&key[0]!=='c'){for(const c of cells)if(!P(c).length)return doMove(key,idx,c)}
   if(!(key[0]==='t'&&idx===0)){
@@ -445,7 +538,7 @@ function tapMove(loc){
   }
   shake(id);
 }
-function foundLevel(){const lv=[0,0,0,0];founds.forEach(f=>{const t=top(f);if(t>=0)lv[cs(t)]=cr(t)});return lv}
+function foundLevel(){const lv=[0,0,0,0];FS().forEach(f=>{const t=top(f);if(t>=0)lv[cs(t)]=cr(t)});return lv}
 function safe(id){
   const r=cr(id);if(r<=2)return true;
   const lv=foundLevel(),c=colorOf(id);
@@ -455,7 +548,7 @@ function safe(id){
 function findSafe(){
   for(const k of cells.concat(tabs())){
     const t=top(k);if(t<0)continue;
-    if(safe(t))for(const f of founds)if(legal(k,P(k).length-1,f))return{from:k,to:f};
+    if(safe(t))for(const f of FS())if(legal(k,P(k).length-1,f))return{from:k,to:f};
   }
   return null;
 }
@@ -463,7 +556,7 @@ function autoPlay(){
   const step=()=>{
     const m=findSafe();
     if(!m){busy=false;save();status();checkWin();return}
-    busy=true;const id=P(m.from).pop();P(m.to).push(id);justMoved=[id];render();status();
+    busy=true;const id=P(m.from).pop();P(m.to).push(id);justMoved=[id];render();status();SFX.place();
     setTimeout(step,120);
   };step();
 }
@@ -476,15 +569,15 @@ function autoFinishCheck(){
   const step=()=>{
     let best=null;
     for(const t of tabs()){const x=top(t);if(x<0)continue;
-      for(const f of founds)if(legal(t,P(t).length-1,f)){if(!best||cr(x)<cr(best.id))best={t,f,id:x};break}}
+      for(const f of FS())if(legal(t,P(t).length-1,f)){if(!best||cr(x)<cr(best.id))best={t,f,id:x};break}}
     if(!best){busy=false;save();status();checkWin();return}
-    P(best.t).pop();P(best.f).push(best.id);scoreMove(best.t,best.f);justMoved=[best.id];render();status();
+    P(best.t).pop();P(best.f).push(best.id);scoreMove(best.t,best.f);justMoved=[best.id];render();status();SFX.place();
     setTimeout(step,90);
   };step();
 }
 function checkWin(){
   if(G.won)return true;
-  for(const f of founds)if(P(f).length!==13)return false;
+  for(const f of FS())if(P(f).length!==13)return false;
   G.won=true;busy=false;
   let bonus=0;
   if(G.sc==='standard'&&G.type==='klondike'){
@@ -493,16 +586,33 @@ function checkWin(){
   }
   const s=ST[G.type];s.won++;s.cur++;s.best=Math.max(s.best,s.cur);
   if(!s.bestTime||G.time<s.bestTime)s.bestTime=G.time;
-  LS.set('kk_stats',ST);save();status();
+  LS.set('kk_stats',ST);save();status();SFX.win();
   setTimeout(()=>startWin(()=>winDialog(bonus)),350);
   return true;
 }
 
 /* ---------- hint ---------- */
 function findHint(){
+  if(G.type==='spider'){
+    let alt=null;
+    for(const k of tabs()){
+      const a=P(k);if(!a.length)continue;
+      let s=a.length-1;while(s>0&&runOK(a,s-1))s--;
+      for(const t of tabs()){
+        if(t===k)continue;const x=top(t);
+        if(x>=0&&cr(x)===cr(a[s])+1){
+          if(cs(x)===cs(a[s]))return{from:k,idx:s,to:t};
+          if(!alt&&!(s>0&&G.up[a[s-1]]&&cr(a[s-1])===cr(a[s])+1))alt={from:k,idx:s,to:t};
+        }
+      }
+    }
+    if(alt)return alt;
+    if(P('stock').length)return{stock:true};
+    return null;
+  }
   const srcs=G.type==='klondike'?['waste'].concat(tabs()):cells.concat(tabs());
   for(const k of srcs){const a=P(k);if(!a.length)continue;
-    for(const f of founds)if(legal(k,a.length-1,f))return{from:k,idx:a.length-1,to:f}}
+    for(const f of FS())if(legal(k,a.length-1,f))return{from:k,idx:a.length-1,to:f}}
   for(const k of tabs()){
     const a=P(k);if(!a.length)continue;
     let s=a.length-1;while(s>0&&runOK(a,s-1))s--;
@@ -533,17 +643,17 @@ function flash(list){
 function hint(){
   if(busy||G.won)return;
   const h=findHint();
-  if(!h){msg('Tidak ada langkah lagi');return}
-  if(h.stock){msg('Ambil kartu dari stok');const t=top('stock');flash([t>=0?els[t]:slotEls.stock]);return}
-  const src=P(h.from).slice(h.idx).map(i=>els[i]);
-  flash(src);
+  if(!h){msg('Tidak ada langkah lagi');SFX.bad();return}
+  if(h.stock){msg(G.type==='spider'?'Bagi kartu dari stok':'Ambil kartu dari stok');const t=top('stock');flash([t>=0?els[t]:slotEls.stock]);return}
+  const srcEls=P(h.from).slice(h.idx).map(i=>els[i]);
+  flash(srcEls);
   setTimeout(()=>{if(!G.piles[h.to])return;const t=top(h.to);flash([t>=0?els[t]:slotEls[h.to]])},700);
 }
 
 /* ---------- sentuhan / drag ---------- */
 table.addEventListener('pointerdown',e=>{
   if(e.button>0)return;
-  closeMenu();
+  closeMenu();ac();
   if(winAnim){stopWin(true);return}
   if(busy||!G||G.won)return;
   const ce=e.target.closest('.card'),se=e.target.closest('.slot');
@@ -584,47 +694,33 @@ window.addEventListener('pointerup',()=>{
   if(d.moved){
     const t=dropTarget(d);
     if(t.k)doMove(d.loc.key,d.loc.idx,t.k);
-    else{if(t.msg)msg(t.msg);render()}
+    else{if(t.msg)msg(t.msg);render();SFX.bad()}
   }else tapMove(d.loc);
 });
 window.addEventListener('pointercancel',()=>{if(D&&D.moved)render();D=null});
 
 /* ---------- animasi menang (kartu memantul ala Windows) ---------- */
-const imgCache={};
-function cardImg(id,w,h,dpr){
-  const key=id+'_'+w;if(imgCache[key])return imgCache[key];
-  const c=document.createElement('canvas');c.width=w*dpr;c.height=h*dpr;
-  const x=c.getContext('2d');x.scale(dpr,dpr);
-  const r=w*.07,col=red(cs(id))?'#d00000':'#000';
-  x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=1;
-  x.beginPath();x.moveTo(r,.5);x.arcTo(w-.5,.5,w-.5,h-.5,r);x.arcTo(w-.5,h-.5,.5,h-.5,r);x.arcTo(.5,h-.5,.5,.5,r);x.arcTo(.5,.5,w-.5,.5,r);x.closePath();x.fill();x.stroke();
-  x.fillStyle=col;x.font=`bold ${Math.round(w*.34)}px Arial`;x.textBaseline='top';x.fillText(RN[cr(id)],w*.05,w*.04);
-  const p=new Path2D(SUITD[cs(id)]);
-  const drawS=(cx,cy,sz)=>{x.save();x.translate(cx-sz/2,cy-sz/2);x.scale(sz/100,sz/100);x.fill(p);x.restore()};
-  drawS(w*.8,w*.19,w*.27);drawS(w/2,h*.62,w*.56);
-  imgCache[key]=c;return c;
-}
 function startWin(done){
   const cv=$('#fx'),dpr=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;
   cv.width=W*dpr;cv.height=H*dpr;cv.style.display='block';
   const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
   const tr=table.getBoundingClientRect(),w=L.w,h=L.h,sc=w/70;
   const q=[];
-  for(let r=13;r>=1;r--)founds.forEach(f=>{const a=P(f);if(a[r-1]!==undefined)q.push({id:a[r-1],f})});
-  let cur=null,raf=0,frames=0;
+  for(let r=13;r>=1;r--)FS().forEach(f=>{const a=P(f);const id=G.type==='spider'?a[13-r]:a[r-1];if(id!==undefined)q.push({id,f})});
+  let cur=null,raf=0;
   const next=()=>{
     const it=q.shift();if(!it){finish();return}
     const p=L.p[it.f];els[it.id].style.visibility='hidden';
     const dir=Math.random()<.5?-1:1;
-    cur={id:it.id,img:cardImg(it.id,w,h,dpr),x:tr.left+p.x,y:tr.top+p.y,vx:dir*(2+Math.random()*4.5)*sc,vy:-(Math.random()*6)*sc};
+    cur={img:els[it.id].querySelector('img'),x:tr.left+p.x,y:tr.top+p.y,vx:dir*(2+Math.random()*4.5)*sc,vy:-(Math.random()*6)*sc};
   };
   const finish=()=>{cancelAnimationFrame(raf);winAnim=null;els.forEach(e=>e.style.visibility='hidden');cv.style.display='none';done&&done()};
   const frame=()=>{
     for(let s=0;s<2;s++){
       if(!cur)next();if(!cur)return;
       cur.vy+=.55*sc;cur.x+=cur.vx;cur.y+=cur.vy;
-      if(cur.y+h>H){cur.y=H-h;cur.vy=-cur.vy*.72}
-      ctx.drawImage(cur.img,cur.x,cur.y,w,h);
+      if(cur.y+h>H){cur.y=H-h;cur.vy=-cur.vy*.72;noiseTick(.12,.03)}
+      try{ctx.drawImage(cur.img,cur.x,cur.y,w,h)}catch(e){}
       if(cur.x<-w||cur.x>W)cur=null;
     }
     if(winAnim)raf=requestAnimationFrame(frame);
@@ -650,23 +746,26 @@ function menu(btn,items){
     m.appendChild(d);
   });
   const r=btn.getBoundingClientRect();
-  m.style.left=Math.min(r.left,innerWidth-230)+'px';m.style.top=r.bottom+'px';
+  m.style.left=Math.min(r.left,innerWidth-240)+'px';m.style.top=r.bottom+'px';
   document.body.appendChild(m);btn.classList.add('on');
   openMenu={el:m,btn};$('#shade').style.display='block';
 }
+$('#mHome').addEventListener('click',()=>{closeMenu();goHome()});
 $('#mGame').addEventListener('click',()=>{
-  const kl=G.type==='klondike';
+  const t=G.type;
   menu($('#mGame'),[
     {t:'Game baru',f:()=>newGame()},
-    ...(kl?[]:[{t:'Pilih nomor game…',f:pickNumber}]),
+    ...(t==='freecell'?[{t:'Pilih nomor game…',f:pickNumber}]:[]),
     {t:'Ulangi deal ini',f:restartDeal},
     '-',
-    {t:kl?'Main FreeCell':'Main Klondike',f:()=>newGame(kl?'freecell':'klondike')},
-    {t:'Main Permen Manis',f:()=>{save();LS.set('kk_last','permen');location.href='permen.html'}},
+    ...['freecell','klondike','spider'].filter(x=>x!==t).map(x=>({t:'Main '+NAME[x],f:()=>openGame(x)})),
+    {t:'Main Permen Manis',f:()=>openGame('permen')},
     '-',
     {t:'Statistik…',f:statsDlg},
     {t:'Cara main…',f:helpDlg},
     {t:'Tentang…',f:aboutDlg},
+    '-',
+    {t:'◀ Menu utama',f:goHome},
   ]);
 });
 $('#mOpt').addEventListener('click',()=>{closeMenu();optDlg()});
@@ -688,27 +787,38 @@ function closeDlg(){$('#dlgwrap').style.display='none';$('#dlgwrap').innerHTML='
 
 function optDlg(){
   const backs=[0,1,2,3].map(i=>`<div class="bs b${i}${S.back===i?' sel':''}" data-b="${i}"><div class="bk"></div></div>`).join('');
+  const decks=['c','d','e'].map(d=>`<div class="ds${S.deck===d?' sel':''}" data-d="${d}"><img src="${src(51,d)}" alt=""></div>`).join('');
   const w=dialog('Opsi',`
-   <fieldset><legend>Klondike — ambil kartu</legend>
+   <fieldset><legend>Gaya kartu</legend><div class="decks">${decks}</div></fieldset>
+   <fieldset><legend>Punggung kartu</legend><div class="backs">${backs}</div></fieldset>
+   <fieldset><legend>Suara</legend><label><input type="checkbox" id="oSn" ${SND_ON?'checked':''}> Efek suara nyala</label></fieldset>
+   <fieldset><legend>Solitaire — ambil kartu</legend>
     <label><input type="radio" name="dr" value="1" ${S.draw===1?'checked':''}> Ambil 1</label>
     <label><input type="radio" name="dr" value="3" ${S.draw===3?'checked':''}> Ambil 3</label></fieldset>
-   <fieldset><legend>Klondike — skor</legend>
+   <fieldset><legend>Solitaire — skor</legend>
     <label><input type="radio" name="sc" value="standard" ${S.scoring==='standard'?'checked':''}> Standar</label>
     <label><input type="radio" name="sc" value="vegas" ${S.scoring==='vegas'?'checked':''}> Vegas</label>
     <label><input type="radio" name="sc" value="none" ${S.scoring==='none'?'checked':''}> Tanpa skor</label>
     <label><input type="checkbox" id="oTm" ${S.timed?'checked':''}> Penalti waktu (Standar)</label></fieldset>
+   <fieldset><legend>Spider — tingkat kesulitan</legend>
+    <label><input type="radio" name="spS" value="1" ${S.spSuits===1?'checked':''}> Pemula (1 jenis kartu)</label>
+    <label><input type="radio" name="spS" value="2" ${S.spSuits===2?'checked':''}> Menengah (2 jenis kartu)</label>
+    <label><input type="radio" name="spS" value="4" ${S.spSuits===4?'checked':''}> Mahir (4 jenis kartu)</label></fieldset>
    <fieldset><legend>FreeCell</legend>
-    <label><input type="checkbox" id="oAu" ${S.auto?'checked':''}> Kartu aman otomatis naik ke foundation</label></fieldset>
-   <fieldset><legend>Punggung kartu</legend><div class="backs">${backs}</div></fieldset>`,
+    <label><input type="checkbox" id="oAu" ${S.auto?'checked':''}> Kartu aman otomatis naik ke foundation</label></fieldset>`,
   [{t:'OK',f:()=>{
      const q=s=>w.querySelector(s);
-     const nd=+q('input[name=dr]:checked').value,ns=q('input[name=sc]:checked').value;
-     const changed=G.type==='klondike'&&(nd!==G.draw||ns!==G.sc);
-     S.draw=nd;S.scoring=ns;S.timed=q('#oTm').checked;S.auto=q('#oAu').checked;
-     const sel=q('.bs.sel');S.back=sel?+sel.dataset.b:0;saveSet();applyBack();
-     if(changed){if(!G.moves)newGame('klondike');else msg('Pengaturan Klondike berlaku di game baru')}
+     const nd=+q('input[name=dr]:checked').value,ns=q('input[name=sc]:checked').value,nsp=+q('input[name=spS]:checked').value;
+     const kChanged=G.type==='klondike'&&(nd!==G.draw||ns!==G.sc), sChanged=G.type==='spider'&&nsp!==G.suits;
+     S.draw=nd;S.scoring=ns;S.timed=q('#oTm').checked;S.auto=q('#oAu').checked;S.spSuits=nsp;
+     setSnd(q('#oSn').checked);
+     const sel=q('.bs.sel');S.back=sel?+sel.dataset.b:0;
+     const ds=q('.ds.sel');setDeck(ds?ds.dataset.d:S.deck);
+     saveSet();applyBack();
+     if(kChanged||sChanged){if(!G.moves)newGame(G.type);else msg('Pengaturan berlaku di game baru')}
    }},{t:'Batal'}]);
   w.querySelectorAll('.bs').forEach(b=>b.addEventListener('click',()=>{w.querySelectorAll('.bs').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}));
+  w.querySelectorAll('.ds').forEach(b=>b.addEventListener('click',()=>{w.querySelectorAll('.ds').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}));
 }
 function pickNumber(){
   const w=dialog('Pilih game FreeCell',`<p>Masukkan nomor game (1 – 1000000). Nomor sama dengan FreeCell Windows.</p><input type="number" id="gn" inputmode="numeric" min="1" max="1000000" value="${G.num}">`,
@@ -718,44 +828,85 @@ function pickNumber(){
   const i=w.querySelector('#gn');setTimeout(()=>{i.focus();i.select()},50);
 }
 function statsDlg(){
-  const row=(lbl,f)=>`<tr><td>${lbl}</td><td>${f(ST.klondike)}</td><td>${f(ST.freecell)}</td></tr>`;
+  const gs=['freecell','klondike','spider'];
+  const row=(lbl,f)=>`<tr><td>${lbl}</td>${gs.map(g=>`<td>${f(ST[g])}</td>`).join('')}</tr>`;
   const pct=s=>s.played?Math.round(s.won*100/s.played)+'%':'–';
-  dialog('Statistik',`<table class="stt"><tr><th></th><th>Klondike</th><th>FreeCell</th></tr>
+  dialog('Statistik',`<table class="stt"><tr><th></th><th>FreeCell</th><th>Solitaire</th><th>Spider</th></tr>
    ${row('Dimainkan',s=>s.played)}${row('Menang',s=>s.won)}${row('Persen menang',pct)}
    ${row('Beruntun sekarang',s=>s.cur)}${row('Beruntun terbaik',s=>s.best)}${row('Waktu tercepat',s=>s.bestTime?fmtT(s.bestTime):'–')}</table>`,
-   [{t:'OK'},{t:'Reset',f:()=>{ST={};['klondike','freecell'].forEach(k=>ST[k]={played:0,won:0,cur:0,best:0,bestTime:0});LS.set('kk_stats',ST);msg('Statistik direset')}}]);
+   [{t:'OK'},{t:'Reset',f:()=>{ST={};gs.forEach(k=>ST[k]={played:0,won:0,cur:0,best:0,bestTime:0});LS.set('kk_stats',ST);msg('Statistik direset')}}]);
 }
 function helpDlg(){
-  dialog('Cara main',`<p><b>Klondike</b> — Susun semua kartu ke 4 foundation (kanan atas) dari As sampai King per jenis. Di kolom, susun menurun dengan warna berselang (merah–hitam). Kolom kosong hanya bisa diisi King. Ketuk stok untuk ambil kartu.</p>
-   <p><b>FreeCell</b> — Semua kartu terbuka. 4 sel kiri atas bisa menampung 1 kartu masing-masing. Jumlah kartu yang bisa dipindah sekaligus bergantung pada sel dan kolom kosong.</p>
+  dialog('Cara main',`<p><b>FreeCell</b> — Semua kartu terbuka. 4 sel kiri atas bisa menampung 1 kartu masing-masing. Susun ke foundation (kanan atas) dari As sampai King per jenis. Jumlah kartu yang bisa dipindah sekaligus bergantung pada sel dan kolom kosong.</p>
+   <p><b>Solitaire (Klondike)</b> — Di kolom, susun menurun dengan warna berselang (merah–hitam). Kolom kosong hanya bisa diisi King. Ketuk stok untuk ambil kartu.</p>
+   <p><b>Spider</b> — Susun kartu menurun dari King sampai As. Susunan satu jenis yang lengkap otomatis diangkat. Kartu boleh ditumpuk di atas kartu yang nilainya satu lebih tinggi, tapi hanya susunan satu jenis yang bisa dipindah bersama. Ketuk stok untuk membagi satu baris baru (semua kolom harus terisi).</p>
    <p><b>Kontrol</b> — Ketuk kartu: pindah otomatis ke tempat terbaik. Seret: pindah manual. Undo tanpa batas, Hint menyorot langkah yang mungkin.</p>`,[{t:'OK'}]);
 }
-function aboutDlg(){dialog('Tentang Kartu Klasik',`<p><b>Kartu Klasik</b> 1.1<br>FreeCell & Klondike bergaya Windows klasik, plus Permen Manis.<br>Dibuat untuk Om Bram.</p>`,[{t:'OK'}])}
+function aboutDlg(){dialog('Tentang Kartu Klasik',`<p><b>Kartu Klasik</b> 2.0<br>FreeCell, Solitaire, dan Spider bergaya Windows, plus Permen Manis.<br>Gambar kartu karya Om Bram.</p>`,[{t:'OK'}])}
 function winDialog(bonus){
-  const kl=G.type==='klondike';
   let b=`<p>Selamat, Anda menang!</p><p>Waktu: ${fmtT(G.time)}<br>Langkah: ${G.moves}`;
-  if(kl&&G.sc!=='none')b+=`<br>Skor: ${G.sc==='vegas'?'$':''}${G.score}${bonus?` (bonus waktu ${bonus})`:''}`;
+  if(G.type==='klondike'&&G.sc!=='none')b+=`<br>Skor: ${G.sc==='vegas'?'$':''}${G.score}${bonus?` (bonus waktu ${bonus})`:''}`;
+  if(G.type==='spider')b+=`<br>Skor: ${G.score}`;
   b+='</p>';
-  dialog(kl?'Klondike':'FreeCell #'+G.num,b,[{t:'Main lagi',f:()=>{closeDlg();newGame()}},{t:'Tutup'}]);
+  dialog(G.type==='freecell'?'FreeCell #'+G.num:NAME[G.type],b,[{t:'Main lagi',f:()=>{closeDlg();newGame()}},{t:'Menu utama',f:()=>{closeDlg();goHome()}},{t:'Tutup'}]);
 }
 
-/* tombol Back Android */
+/* ---------- menu utama ---------- */
+const home=$('#home');
+function setSnd(v){SND_ON=!!v;LS.set('kk_snd',SND_ON);const pm=LS.get('pm_set',{});pm.sound=SND_ON;LS.set('pm_set',pm);$('#hSnd').textContent='Suara: '+(SND_ON?'Nyala':'Mati')}
+function setDeck(d){
+  if(d===S.deck)return;S.deck=d;saveSet();
+  els.forEach((e,id)=>{e.querySelector('img').src=src(F(id))});builtSig=S.deck+'|'+(G&&G.face?G.face.join(','):'52');
+  drawHome();
+}
+function drawHome(){
+  const fans={freecell:[0,25,51],klondike:[13,38,12],spider:[51,50,49]};
+  home.querySelectorAll('.fan[data-f]').forEach(f=>{
+    const ids=fans[f.dataset.f];
+    f.innerHTML=ids.map((c,i)=>`<img src="${src(c)}" alt="" style="left:${-30+i*14}%;transform:rotate(${(i-1)*12}deg)">`).join('');
+  });
+  home.querySelectorAll('.tile[data-g]').forEach(t=>{
+    const g=t.dataset.g,r=t.querySelector('.res');if(!r)return;
+    const sv=LS.get(gameKey(g),null);r.textContent=sv&&sv.G&&!sv.G.won&&sv.G.started?'Lanjutkan':'';r.style.display=r.textContent?'':'none';
+  });
+  home.querySelectorAll('.hdeck button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.deck));
+  $('#hSnd').textContent='Suara: '+(SND_ON?'Nyala':'Mati');
+}
+function goHome(){if(G)save();closeMenu();closeDlg();stopWin(true);drawHome();home.hidden=false}
+function openGame(g){
+  ac();
+  if(g==='permen'){if(G)save();LS.set('kk_last','permen');location.href='permen.html';return}
+  LS.set('kk_last','cards');
+  home.hidden=true;
+  const sv=LS.get(gameKey(g),null);
+  if(G&&G.type===g&&!G.won){makeCards();buildSlots();layout();render(true);status();setTitle();return}
+  if(sv&&sv.G&&!sv.G.won&&sv.G.piles&&keysOf(g).every(k=>sv.G.piles[k])){
+    G=sv.G;undo=sv.undo||[];S.game=g;saveSet();
+    makeCards();buildSlots();layout();render(true);status();setTitle();
+  }else newGame(g);
+}
+home.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>openGame(t.dataset.g)));
+$('#hSnd').addEventListener('click',()=>{setSnd(!SND_ON);ac();SFX.place()});
+home.querySelectorAll('.hdeck button').forEach(b=>b.addEventListener('click',()=>{setDeck(b.dataset.d);SFX.flip()}));
+$('#hStat').addEventListener('click',statsDlg);
+$('#hExit').addEventListener('click',()=>{try{if(window.AndroidApp)AndroidApp.exit();else if(window.chrome&&chrome.webview)chrome.webview.postMessage('close')}catch(e){}});
+
+/* tombol Back Android / Esc di PC */
 window.kkBack=function(){
   if(winAnim){stopWin(true);return true}
   if(openMenu){closeMenu();return true}
   if(dlgOpen){closeDlg();return true}
+  if(home.hidden){goHome();return true}
   return false;
 };
 
 /* ---------- start ---------- */
-applyBack();makeCards();
-const sv0=LS.get('kk_game',null);
-if(sv0&&sv0.G&&!sv0.G.won&&sv0.G.piles&&(!WANT||sv0.G.type===WANT)){
-  G=sv0.G;undo=sv0.undo||[];
-  buildSlots();layout();render(true);status();setTitle();
-}else newGame(WANT==='freecell'||WANT==='klondike'?WANT:undefined);
-window.__kk={get G(){return G},msDeal,newGame,legal,doMove,tapMove,locate,findHint,stockClick,checkWin,startWin,
-  setG(g){G=g;buildSlots();layout();render(true);status()}};
+applyBack();
+const old=LS.get('kk_game',null);
+if(old&&old.G&&old.G.type&&!LS.get(gameKey(old.G.type),null)){LS.set(gameKey(old.G.type),old);try{localStorage.removeItem('kk_game')}catch(e){}}
+drawHome();
+if(WANT&&['freecell','klondike','spider'].includes(WANT))openGame(WANT);
+window.__kk={get G(){return G},msDeal,newGame,legal,doMove,tapMove,locate,findHint,stockClick,checkWin,startWin,openGame,goHome};
 })();
 </script>
 </body>

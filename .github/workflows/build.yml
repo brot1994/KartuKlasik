@@ -3,6 +3,9 @@ name: Build APK
 on:
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - 'pc/**'
+      - '.github/workflows/pc.yml'
   workflow_dispatch:
 
 permissions:
@@ -48,3 +51,12 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "Kartu Klasik (build ${GITHUB_RUN_NUMBER})" \
             --notes "FreeCell & Klondike gaya Windows klasik. Build otomatis dari commit ${GITHUB_SHA::7}."
+
+      - name: Simpan APK ke branch apk
+        run: |
+          mkdir -p /tmp/o && cp KartuKlasik.apk /tmp/o/
+          git config user.name "apk-bot"; git config user.email "apk-bot@users.noreply.github.com"
+          git checkout --orphan apk
+          git rm -rfq . ; git clean -fdxq
+          cp /tmp/o/KartuKlasik.apk . ; echo "Build ${GITHUB_SHA}" > BUILD.txt
+          git add KartuKlasik.apk BUILD.txt; git commit -qm "APK ${GITHUB_SHA::7}"; git push -f origin apk
